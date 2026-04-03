@@ -1,97 +1,116 @@
 <?php
 get_header();
+
+$paged = max(1, get_query_var('paged'), get_query_var('page'));
+$args = array(
+  'post_type'      => 'blog',
+  'posts_per_page' => 2,
+  'paged' => $paged,
+  'post_status'    => 'publish',
+  'suppress_filters' => false,
+);
+$query = new WP_Query($args);
+// dd($query);
+$blogs = $query->posts;
+
+$recent_blogs = get_posts(array(
+  'post_type'      => 'blog',
+  'posts_per_page' => 6,
+  'post_status'    => 'publish',
+  'suppress_filters' => false,
+));
 ?>
 <!-- Page Content -->
-    <div class="page-heading header-text">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            <h1>Read our Blog</h1>
-            <span>Lorem ipsum dolor sit amet consectetur</span>
-          </div>
-        </div>
+<div class="page-heading header-text">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <h1><?php echo get_the_title(); ?></h1>
+        <span><?php echo get_field('subtitle'); ?></span>
       </div>
     </div>
+  </div>
+</div>
 
-    <div class="single-services">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-8">
-            <section class='tabs-content'>
-              <article id='tabs-1'>
-                <img src="<?php echo get_stylesheet_directory_uri()?>/assets/images/blog-image-1-940x460.jpg" alt="">
-                <h4><a href="blog-details.html">Lorem ipsum dolor sit amet, consectetur adipisicing.</a></h4>
-                <div style="margin-bottom:10px;">
-                  <span>John Doe &nbsp;|&nbsp; 27.07.2020 10:10 &nbsp;|&nbsp; 15 comments</span>
-                </div>
-                <p>Sed ut dolor in augue cursus ultrices. Vivamus mauris turpis, auctor vel facilisis in, tincidunt vel diam. Sed vitae scelerisque orci. Nunc non magna orci. Aliquam commodo mauris ante, quis posuere nibh vestibulum sit amet.</p>
-                <br>
-                <div>
-                  <a href="blog-details.html" class="filled-button">Continue Reading</a>
-                </div>
-              </article>
-
+<div class="single-services">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8">
+        <section class='tabs-content'>
+          <?php foreach ($blogs as $blog) {
+            $fields = get_fields($blog->ID);
+          ?>
+            <article id='tabs-1'>
+              <img src="<?php echo get_the_post_thumbnail_url($blog->ID); ?>" alt="">
+              <h4><a href="<?php echo get_the_permalink($blog); ?>"><?php echo get_the_title($blog); ?></a></h4>
+              <div style="margin-bottom:10px;">
+                <span><?php echo $fields['author']; ?> &nbsp;|&nbsp; <?php echo $fields['created_on']; ?> &nbsp;|&nbsp; 15 comments</span>
+              </div>
+              <p><?php echo $fields['short_description']; ?></p>
               <br>
-              <br>
-              <br>
+              <div>
+                <a href="<?php echo get_the_permalink($blog); ?>" class="filled-button">Continue Reading</a>
+              </div>
+            </article>
+            <br>
+          <?php } ?>
+          <br>
+        </section>
 
-              <article id='tabs-2'>
-                <img src="<?php echo get_stylesheet_directory_uri()?>/assets/images/blog-image-2-940x460.jpg" alt="">
-                <h4><a href="blog-details.html">Mauris lobortis quam id dictum dignissim</a></h4>
-                <div style="margin-bottom:10px;">
-                  <span>John Doe &nbsp;|&nbsp; 27.07.2020 10:10 &nbsp;|&nbsp; 15 comments</span>
-                </div>
-                <p>Sed ut dolor in augue cursus ultrices. Vivamus mauris turpis, auctor vel facilisis in, tincidunt vel diam. Sed vitae scelerisque orci. Nunc non magna orci. Aliquam commodo mauris ante, quis posuere nibh vestibulum sit amet</p>
-                <br>
-                <div>
-                  <a href="blog-details.html" class="filled-button">Continue Reading</a>
-                </div>
-              </article>
-            </section>
-          </div>
+        <?php $total_pages = $query->max_num_pages;
 
-          <div class="col-md-4">
-              <h4 class="h4">Search</h4>
-              
-              <form id="search_form" name="gs" method="GET" action="#">
-                <input type="text" name="q" class="form-control form-control-lg" placeholder="type to search..." autocomplete="on">
-              </form>
+        if ($total_pages > 1) {
+          $current_page = max(1, get_query_var('paged'));
+          $pagination_links = paginate_links(array(
+            'current'   => $current_page,
+            'total'     => $total_pages,
+            'prev_text' => '«',
+            'next_text' => '»',
+            'type'      => 'array',
+          )); ?>
+          <nav>
+            <ul class="pagination pagination-lg justify-content-center">
+              <?php foreach ($pagination_links as $link) {
+                if (strpos($link, 'current') !== false) { ?>
+                  <li class="page-item active"><?php echo str_replace('page-numbers', 'page-link', $link) ?></li>
+                <?php } else { ?>
+                  <li class="page-item"><?php echo str_replace('page-numbers', 'page-link', $link) ?></li>
+              <?php }
+              } ?>
+            </ul>
+          </nav>
+        <?php } ?>
+      </div>
+      <br>
+      <br>
 
-              <br>
-              <br>
+      <div class="col-md-4">
+        <h4 class="h4">Search</h4>
 
-              <h4 class="h4">Recent posts</h4>
+        <form id="search_form" name="gs" method="GET" action="#">
+          <input type="text" name="q" class="form-control form-control-lg" placeholder="type to search..." autocomplete="on">
+        </form>
 
-              <ul>
-                  <li>
-                      <h5 style="margin-bottom:10px;"><a href="blog-details.html">Dolorum corporis ullam, reiciendis inventore est repudiandae</a></h5>
-                      <small><i class="fa fa-user"></i> John Doe &nbsp;|&nbsp; <i class="fa fa-calendar"></i> 27.07.2020 10:10</small>
-                  </li>
+        <br>
+        <br>
 
-                  <li><br></li>
+        <h4 class="h4">Recent posts</h4>
 
-                  <li>
-                      <h5 style="margin-bottom:10px;"><a href="blog-details.html">Culpa ab quasi in rerum dolorum impedit expedita</a></h5>
-                      <small><i class="fa fa-user"></i> John Doe &nbsp;|&nbsp; <i class="fa fa-calendar"></i> 27.07.2020 10:10</small>
-                  </li>
-
-                  <li><br></li>
-
-                  <li>
-                    <h5 style="margin-bottom:10px;"><a href="blog-details.html">Explicabo soluta corrupti dolor doloribus optio dolorum</a></h5>
-
-                    <small><i class="fa fa-user"></i> John Doe &nbsp;|&nbsp; <i class="fa fa-calendar"></i> 27.07.2020 10:10</small>
-                  </li>
-              </ul>
-          </div>
-        </div>
+        <ul>
+          <?php foreach ($recent_blogs as $blog) { ?>
+            <li>
+              <h5 style="margin-bottom:10px;"><a href="<?php echo get_the_permalink($blog); ?>"><?php echo get_the_title($blog); ?></a></h5>
+              <small><i class="fa fa-user"></i><?php echo $fields['author']; ?> &nbsp;|&nbsp; <i class="fa fa-calendar"></i><?php echo $fields['created_on']; ?></small>
+            </li>
+            <li><br></li>
+          <?php } ?>
+        </ul>
       </div>
     </div>
-
-    <br>  
-    <br>  
-    <br>  
-    <br>  
-
-<?php 
+  </div>
+</div>
+</div>
+<br>
+<br>
+<?php
 get_footer();

@@ -63,23 +63,18 @@ $testimonials = get_posts(array(
       <?php
       $featured_products = get_field('featured_products');
       foreach ($featured_products as $featured_product) {
-        $fp_img = get_the_post_thumbnail_url($featured_product);
-        $fp_model = get_field('model', $featured_product);
-        $fp_mrp = get_field('mrp', $featured_product);
-        $fp_price = get_field('price', $featured_product);
-        $fp_description = get_field('description', $featured_product);
-        $button = get_field('button', $featured_product);
+        $attr = wc_get_product($featured_product);
       ?>
         <div class="col-md-4">
           <div class="service-item">
-            <img src="<?php echo $fp_img; ?>" alt="">
+            <img src="<?php echo get_the_post_thumbnail_url($featured_product); ?>" alt="">
             <div class="down-content">
-              <h4><?php echo $fp_model; ?></h4>
+              <h4><?php echo get_the_title($featured_product); ?></h4>
               <div style="margin-bottom:10px;">
-                <span><sup>₹</sup><del><?php echo $fp_mrp; ?></del> <sup>₹</sup><?php echo $fp_price; ?></span>
+                <span><sup>₹</sup><del><?php echo $attr->regular_price; ?></del> <sup>₹</sup><?php echo $attr->get_sale_price(); ?></span>
               </div>
-              <p><?php echo $fp_description; ?></p>
-              <a href="<?php echo $button['url']; ?>" class="filled-button"><?php echo $button['title']; ?></a>
+              <p><?php echo get_field('description', $featured_product); ?></p>
+              <a href="<?php echo get_the_permalink($featured_product); ?>" class="filled-button">View More</a>
             </div>
           </div>
           <br>

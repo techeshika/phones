@@ -38,8 +38,7 @@ $recent_blogs = get_posts(array(
       <div class="col-md-8">
         <section class='tabs-content'>
           <?php foreach ($blogs as $blog) {
-            $fields = get_fields($blog->ID);
-          ?>
+            $fields = get_fields($blog->ID); ?>
             <article id='tabs-1'>
               <img src="<?php echo get_the_post_thumbnail_url($blog->ID); ?>" alt="">
               <h4><a href="<?php echo get_the_permalink($blog); ?>"><?php echo get_the_title($blog); ?></a></h4>

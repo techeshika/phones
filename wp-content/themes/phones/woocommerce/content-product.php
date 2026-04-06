@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Template: woocommerce/content-product.php
  * Renders a single product card inside the shop grid.
@@ -48,9 +49,16 @@ if (empty($product) || ! $product->is_visible()) return;
       </div>
     </div>
   </a>
+  <?php
+  $landing_page = get_field('landing_page', $product->get_id());
+  if (!empty($landing_page)) : ?>
+    <a href="<?php echo $landing_page['url']; ?>" class="btn-card-lp">
+      <?php echo $landing_page['title']; ?>
+    </a>
+  <?php endif; ?>
 
   <a href="<?php echo esc_url(get_permalink()); ?>" class="btn-card">
-    View Product
+    Order Now
   </a>
 
 </div>

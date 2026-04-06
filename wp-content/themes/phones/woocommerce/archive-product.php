@@ -175,9 +175,25 @@ get_header(); // ✅ Called only ONCE
     text-decoration: line-through;
   }
 
+  .product-card .btn-card-lp {
+    display: block;
+    margin: 1px 18px 6px;
+    padding: 10px;
+    text-align: center;
+    background: var(--ink);
+    color: var(--white);
+    font-size: .76rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: background .2s;
+    text-decoration: none;
+  }
+
   .product-card .btn-card {
     display: block;
-    margin: 14px 18px 18px;
+    margin: 6px 18px 18px;
     padding: 10px;
     text-align: center;
     background: var(--ink);

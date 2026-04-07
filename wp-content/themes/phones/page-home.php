@@ -68,10 +68,10 @@ $blogs = get_posts(array(
         </div>
       </div>
       <?php
-      $featured_products = get_field('featured_products');
+      $featured_products = get_field('featured_products', FEATURED_PRODUCTS_POST_ID);
       foreach ($featured_products as $featured_product) {
         $attr = wc_get_product($featured_product);
-      ?>
+      ?>  
         <div class="col-md-4">
           <div class="service-item">
             <img src="<?php echo get_the_post_thumbnail_url($featured_product); ?>" alt="">

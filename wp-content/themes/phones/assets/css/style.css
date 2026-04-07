@@ -603,7 +603,7 @@ ul.slick-dots {
 
 .fun-facts {
 	margin-top: 140px;
-	background-image: url("<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/about-fullscreen-image-1-1920x600.jpg'); ?>");	
+	background-image: url("http://localhost/phones/wp-content/themes/phones/assets/images/about-fullscreen-image-1-1920x600.jpg");	
 	background-position: center center;
 	background-repeat: no-repeat;
 	background-size: cover;
@@ -642,6 +642,9 @@ ul.slick-dots {
 	font-size: 36px;
 	font-weight: 600;
 	margin-bottom: 35px;
+}
+.contact-us.fun-facts h2{
+	color: #FFF;
 }
 
 .fun-facts em {
@@ -879,8 +882,14 @@ ul.slick-dots {
 	background-color: #fff;
 	color: #a4c639;
 }
-
-.contact-us .contact-form button.filled-button {
+.cs-contact-form{
+	padding: 30px;
+	border-radius: 20px;
+	background-color: rgba(255, 255, 255, 0.2);
+	backdrop-filter: blur(3px);
+}
+.contact-us .contact-form button.filled-button,
+.contact-us .contact-form input.filled-button {
 	background-color: #a4c639;
 	color: #fff;
 	border: none;
@@ -895,9 +904,11 @@ ul.slick-dots {
 	box-shadow: none;
 	text-shadow: none;
 	cursor: pointer;
+	line-height: 1;
 }
 
-.contact-us .contact-form button.filled-button:hover {
+.contact-us .contact-form button.filled-button:hover,
+.contact-us .contact-form input.filled-button:hover {
 	background-color: #fff;
 	color: #a4c639;
 }
@@ -1049,9 +1060,10 @@ footer .contact-form ::placeholder {
   color: #aaa;
 }
 
-footer .contact-form button.filled-button {
+footer .contact-form button.filled-button,
+footer .contact-form input.filled-button {
 	background-color: transparent;
-	color: #fff;
+	color: #fff !important;
 	background-color: #a4c639;
 	border: none;
 	font-size: 13px;
@@ -1065,11 +1077,13 @@ footer .contact-form button.filled-button {
 	box-shadow: none;
 	text-shadow: none;
 	cursor: pointer;
+	line-height: 1;
 }
 
-footer .contact-form button.filled-button:hover {
+footer .contact-form button.filled-button:hover,
+footer .contact-form input.filled-button:hover {
 	background-color: #fff;
-	color: #a4c639;
+	color: #a4c639 !important;
 }
 
 

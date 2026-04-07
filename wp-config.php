@@ -102,3 +102,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Sets up WordPress vars and included files. */
 require_once ABSPATH . 'wp-settings.php';
+
+
+define('FEATURED_PRODUCTS_POST_ID', 404);
+define('SOCIAL_MEDIA_AND_CONTACTS', 402);
+define('PHONEWALA_STORE', 414);

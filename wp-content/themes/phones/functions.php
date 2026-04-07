@@ -217,7 +217,7 @@ function submit_comment_ajax()
 /* ─────────────────────────────────────────────
    Debug helper (dev only)
    ───────────────────────────────────────────── */
-if (defined('WP_DEBUG') && WP_DEBUG) {
+
   function dd($data)
   {
     echo '<pre>';
@@ -225,7 +225,7 @@ if (defined('WP_DEBUG') && WP_DEBUG) {
     echo '</pre>';
     die();
   }
-}
+
 add_filter('woocommerce_product_get_price', function($price, $product) {
     return $product->get_regular_price();
 }, 10, 2);
